@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
-dotenv.config();
+const envFile = process.env.NODE_ENV === 'test' ? '.env.test' : '.env';
+dotenv.config({ path: envFile });
 
 const defaults = {
   client: 'postgresql',
@@ -24,6 +25,9 @@ const knexConfig = {
   development: {
     ...defaults,
   },
+  test: {
+    ...defaults,
+    }
 };
 
 export default knexConfig;
